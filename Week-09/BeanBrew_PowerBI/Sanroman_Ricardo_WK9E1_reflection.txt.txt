@@ -1,0 +1,14 @@
+1. Dana asked you to clean the data in Power Query instead of fixing the Excel file by hand. Explain why, using the words Applied Steps and Refresh.
+Cleaning data in Power Query keeps the original Excel file safe and records everything you fix as a list of Applied Steps. When new sales data gets added later, you just click Refresh and Power BI automatically runs those exact same steps again. Fixing the Excel file by hand takes too much time to repeat and makes it easy to make mistakes.   
+
+2. In Task 3.3 you replaced comp with 0. What would have happened to items sold and revenue if you had removed those rows instead? Which is more honest, and why?
+If you had removed those rows, total revenue would have stayed the same, but the number of items sold would have dropped because those free items would be gone from the data. Replacing comp with 0 is more honest because the shop still gave away real products that cost money to make, even though the customer paid $0. Keeping those rows gives a true picture of how much inventory actually left the store.   
+
+3. In Task 4.2 the OrderID card first showed millions. Why? Why is Count (Distinct) right for orders, when Count is not?
+Because OrderID is made of numbers, Power BI added all the ID numbers together at first, which created a fake total in the millions. Using Count (Distinct) is right because a customer order with multiple items shows up on multiple rows in the sales table. Regular Count would count every single item row as a separate order, while Count (Distinct) counts each unique order only once.   
+
+4. Why did the months sort Apr, Feb, Jan... in Task 4.3? What does Sort by column do, and why did you need the MonthNo column from Task 3.5?
+Power BI sorts text in alphabetical order by default, which is why the months lined up as Apr, Feb, Jan instead of calendar order. The Sort by column tool lets you order a text column using the numbers in a different column. You needed the MonthNo column so Power BI had real month numbers to put the names in the right order.   
+
+5. When you clicked Hot Coffee in Task 4.4, the revenue card changed even though Category is in the Products table and LineTotal is in Sales. Explain how, using the word relationship.
+Even though Category and LineTotal live in two different tables, those tables are connected by an active relationship in the data model. When you clicked Hot Coffee, Power BI filtered the Products table and passed that filter across the relationship to the Sales table. That is why the revenue card updated to show only the LineTotal for Hot Coffee. 
