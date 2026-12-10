@@ -1,0 +1,6 @@
+supplier_id,supplier_name,street,city,state,zip,phone,contact_email,payment_terms,last_audit
+S01,Harbor Roasters,14 Wharf St,Boston,MA,02210,617-555-0141,orders@harborroasters.example,Net 30,2025-11-04
+S02,Charles River Dairy,220 River Rd,Cambridge,MA,02139,617-555-0177,dispatch@crdairy.example,Net 15,2025-12-01
+S03,Fenway Bakehouse,8 Kenmore Ave,Boston,MA,02215,617-555-0123,wholesale@fenwaybake.example,Net 15,2025-10-20
+S04,North Shore Paper Goods,31 Derby St,Salem,MA,01970,978-555-0190,sales@nspaper.example,Net 45,2025-09-15
+S05,Green Leaf Tea Co.,5 Weybosset St,Providence,RI,02903,401-555-0102,hello@greenleaftea.example,Net 30,2025-08-28

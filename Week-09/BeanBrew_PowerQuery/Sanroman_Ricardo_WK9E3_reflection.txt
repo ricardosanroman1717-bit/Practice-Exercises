@@ -1,0 +1,60 @@
+#	Request	Tool	Reason
+1	Combine monthly files	Power Query	Merging data
+2	Standardize initials	Power Query	Cleaning data
+3	Calculate delivery cost	Power Query	Calculating values
+4	Track who changed records	Another tool	Auditing
+5	Reject files containing invalid types	Another tool	Strict type enforcement
+6	Large, complex nightly pipeline	Another tool	Scalability
+7	Rename columns	Power Query	Shaping data
+
+Task 1.2 — Where Power Query is available
+Add these notes underneath:
+- Microsoft Excel
+- Power BI Desktop
+- Microsoft Fabric (Dataflow Gen2)
+Dataflows: A dataflow separates data transformations from the modeling and visualization layer, allowing cleaned data to be reused across multiple reports.
+
+Source category	Example connector
+Databases	MySQL
+Files	Text/CSV
+Web	Web
+Microsoft Fabric and Azure	Azure SQL Database
+Online Services	SharePoint Online List
+Power Platform	Dataverse
+
+- Data: Get data, Excel workbook, SQL Server, Enter data, Dataverse, Recent sources.
+- Queries: Transform data, Refresh.
+
+Task 3.2 — Prediction: No, the leading zeros will not return because Power Query has already converted the item codes into numbers.
+
+Task 4.2 — Prediction and Result:
+I predicted that February would have 102 rows, three stores, and that I would need to redo the transformations. The actual result was 143 rows and three stores. I did not need to redo any transformations because Power Query automatically reapplied the existing steps when I refreshed the data.
+
+Transformation	SQL Server query folding
+Remove columns	Folds — SELECT
+Filter rows	Folds — WHERE
+Group by StoreCode	Folds — GROUP BY
+Merge Deliveries with Suppliers	Folds — JOIN
+Add an Index Column	Probably not
+
+Two sentences for Dana:
+If the data moves to SQL Server, Power Query can push supported transformations to the database, reducing the amount of data transferred. The transformation steps would remain the same, but some would execute directly on the database.
+
+Final M code
+
+let
+    Source = Csv.Document(File.Contents("C:\Users\ricar\Documents\Practice Exercise\Week-09\BeanBrew_PowerQuery\BeanBrew_PowerQuery\Deliveries_Current.csv"),[Delimiter=",", Columns=14, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"item_code", type text}}),
+    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"delivery_id", "DeliveryID"}, {"line_no", "LineNo"}, {"delivery_date", "DeliveryDate"}, {"store_code", "StoreCode"}, {"supplier_id", "SupplierID"}, {"item_code", "ItemCode"}, {"item_desc", "ItemDescription"}, {"units", "Units"}, {"unit_size_kg", "UnitSizeKg"}, {"cost_per_unit", "CostPerUnit"}, {"received_by", "ReceivedBy"}, {"invoice_ref", "InvoiceRef"}}),
+    #"Removed Columns" = Table.RemoveColumns(#"Renamed Columns",{"driver_notes", "sys_batch"}),
+    #"Changed Type1" = Table.TransformColumnTypes(#"Removed Columns",{{"LineNo", Int64.Type}, {"UnitSizeKg", type number}, {"CostPerUnit", type number}, {"DeliveryDate", type date}, {"Units", Int64.Type}}),
+    #"Added Custom" = Table.AddColumn(#"Changed Type1", "LineCost", each [Units] * [CostPerUnit]),
+    #"Added Custom1" = Table.AddColumn(#"Added Custom", "TotalKg", each [Units] * [UnitSizeKg]),
+    #"Changed Type2" = Table.TransformColumnTypes(#"Added Custom1",{{"LineCost", type number}, {"TotalKg", type number}}),
+    #"Added Conditional Column" = Table.AddColumn(#"Changed Type2", "SizeBand", each if [TotalKg] >= 20 then "Large" else if [TotalKg] >= 10 then "Medium" else "Small"),
+    #"Changed Type3" = Table.TransformColumnTypes(#"Added Conditional Column",{{"SizeBand", type text}}),
+    #"Trimmed Text" = Table.TransformColumns(#"Changed Type3",{{"ItemDescription", Text.Trim, type text}}),
+    #"Uppercased Text" = Table.TransformColumns(#"Trimmed Text",{{"ReceivedBy", Text.Upper, type text}})
+in
+    #"Uppercased Text"
