@@ -1,56 +1,26 @@
-Ricardo Sanroman
-Week 9 - Exercise 2: Bean & Brew Data Modeling
+Sheet	One row per…	Key column(s)	Type
+FactSales	Order line	Order ID + Line Number	Data
+FactTargets	Store per month	Store Code + Month Start	Data
+DimStore	Store	store_cd	Lookup
+DimProduct	Menu item	Product ID	Lookup
+DimCategory	Product category	Category ID	Lookup
+DimEmployee	Employee or mobile app record	emp_id	Lookup
+DimDate	Calendar day	Date	Lookup
 
-TASK 1.1 - PLANNING TABLE
+Predictions : 
 
-Sheet         One row per...                 Key column(s)             Type
+3.3
+I expected the relationship to be many-to-one, but Power BI flagged it as many-to-many because Store Code values appear multiple times in both tables. Rather than connecting them directly, linking both tables through shared lookup tables works much better since Sales and Targets track data at different levels of detail.
 
-FactSales     Order line                     Order ID + Line Number    Data
-FactTargets   Store per month                Store Code + Month Start  Data
-DimStore      Store                          store_cd                  Lookup
-DimProduct    Menu item                      Product ID                Lookup
-DimCategory   Product category               Category ID               Lookup
-DimEmployee   Employee or mobile app record  emp_id                    Lookup
-DimDate       Calendar day                   Date                      Lookup
+3.4 
+My prediction is that two paths will form.
+Result: I predicted there would be two paths for the filter to reach Sales. Power BI confirmed my prediction by displaying an ambiguous paths error.
 
+3.5 
+ I predict that Product Count will stay at 15.
 
-2.3 - Date matching
-Prediction: I didn't think the date and time value would match the Date table because the calendar only has dates.
-Result: A date with a time doesn't match a plain date at midnight. Splitting Order Date Time into Order Date and Order Time gives Sales a date-only column that matches the calendar.
+4.2
+ I predict the months to initially appear in alphabetical order instead of chronological order.
 
-3.3 - Connecting Sales and Targets
-Prediction: I thought the relationship would be many-to-one.
-Result: Power BI called it many-to-many because Store Code shows up more than once in both tables. Connecting both tables through shared lookup tables works better because Sales and Targets track things at different levels of detail.
-
-3.4 - Ambiguous paths
-Prediction: I thought two paths would form.
-Result: Power BI backed up my guess and showed an ambiguous paths error. I canceled the relationship I tried to make between Employee and Store.
-
-3.5 - Filter direction
-Prediction: I thought Product Count would stay at 15 with a Single filter direction.
-Result: All three stores showed 15 with Single. After changing the Sales-Product relationship to Both, Back Bay showed 13, Kendall Square showed 12, and Seaport showed 14. The total count stayed at 15.
-
-4.2 - Sort order
-Prediction: I thought the months would show up in alphabetical order at first instead of calendar order.
-Result: Sorting Month by Month Number puts January through June in calendar order instead of starting with April. Sorting Employee by Last Name puts employees in list order.
-
-4.3 - Default summarization
-Prediction: I thought Power BI would add all customer ratings together by default instead of taking the average.
-Result: The expected sum is 60.4, and the average is 4.3 when shown to one decimal place. The blank rating is left out of the average instead of counted as zero.
-
-REFLECTION
-
-1. What makes a table a data table rather than a lookup table?
-A data table keeps track of events or numbers, while a lookup table gives extra details used to filter and group them. FactTargets is a data table because each row records a target amount for a store and month, even if it doesn't have many rows.
-
-2. Why was relating Targets directly to Sales a problem, and how did shared lookups solve it?
-Sales and Targets are tracked at different levels of detail: Sales lists each order item, while Targets lists a target for each store per month. Linking them straight by Store Code makes a many-to-many relationship because both tables repeat store codes. Using the shared Store and Date lookup tables lets both tables get filtered without connecting them straight to each other.
-
-3. Why did Product Count stay at 15 with Single direction, and why not set every relationship to Both?
-With Single direction, the Store filter reaches Sales but can't go backward from Sales to Product, so Product Count still counts all 15 products. Setting every relationship to Both can cause confusing filter paths and make the model harder to follow.
-
-4. What would happen if null Employee IDs had not been replaced with E00?
-Sales with no Employee ID would show up under a blank employee in the chart. Changing blanks to E00 labels those sales as Mobile App, which makes it clear what they are instead of leaving the reader to guess.
-
-5. Why is Line Total a calculated column but Revenue vs Target % a measure?
-Line Total is worked out for each sales row by multiplying quantity by unit price. Revenue vs Target % compares combined revenue and targets, which need to change based on the store, date, or other filters in the report. A saved per-row percentage wouldn't update right for those different groups, so a measure is needed.
+4.3
+I expect Power BI to add all customer ratings together by default instead of calculating the average.
