@@ -1,0 +1,18 @@
+Week 10 – Exercise 6: Bean & Brew M Language
+
+Task 1.1:
+The let expression contains four steps: Source, Promoted Headers, Changed Type, and Added Custom. Three commas separate the steps. The in statement returns the Added Custom step.
+
+M Code:
+
+let
+    Source = Csv.Document(File.Contents("C:\Users\ricar\Documents\Practice Exercise\Week-10\BeanBrew_M\Pastry_Waste.csv"),[Delimiter=",", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"date", type date}, {"store_code", type text}, {"item", type text}, {"baked", Int64.Type}, {"sold", Int64.Type}, {"unit_cost", type number}}),
+    #"Added Custom" = Table.AddColumn(#"Changed Type", "wasted", each [baked] - [sold])
+in
+    #"Added Custom"
+
+Task 1.2:
+Step names containing spaces or special characters need the #"..." in M. Typed does not require this, but #"Added Wasted" does.
+

@@ -1,0 +1,7 @@
+[
+    Sales = [
+        FirstHalf = 1000,
+        SecondresHalf = 1100
+    ],
+    Total = Sales[FirstHalf] + Sales[SecondHalf]
+]

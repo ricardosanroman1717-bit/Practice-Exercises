@@ -1,0 +1,5 @@
+#table( {"Item", "Price"},
+  {
+    {"Croissant", "Blueberry Muffin", "Scone"},
+    {3.75, 3.25, 3.50}
+  })

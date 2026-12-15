@@ -1,0 +1,1 @@
+let Source=#table({"store_code","target"},{{"BB",120},{"KS",110},{"SP",80}}),#"Added Name"=Table.AddColumn(Source,"store_name",each if [store_code]="BB" then "Back Bay" else if [store_code]="KS" then "Kendall Square" else "Seaport"),#"Added Stretch"=Table.AddColumn(#"Added Name","stretch_target",each [target]+10) in #"Added Stretch"
