@@ -1,0 +1,14 @@
+Prediction 1
+I predict that the West earned more revenue because it had 15 orders compared to the Northeast's 9 orders.
+
+Prediction 2
+I predict that Accessories accounted for approximately 5% of total revenue because water bottles sold frequently but had a relatively low unit price.
+
+Completion Time: Approximately 25 minutes. 12:09 PM, and it's now 12:35 PM.
+
+Reflection
+1. OrderDate came in as Date/Time, so I changed it to Date. There was really no need for the time since I was only interested in the actual dates of the sales.
+2. I was wrong about the West. The Northeast actually made more money with fewer orders, which goes to show that selling more doesn't always mean earning more.
+3. The donut chart worked well because there were only three categories to compare. If there were 15 or 20 categories, it would probably look cluttered and be hard to read.
+4. Shortened numbers are great when you just want a quick overview of how things are going. I'd use the full amount when dealing with financial reports where every dollar and cent matters.
+5. I'd imagine the manager would want to know which products were bringing in the most money. I'd add a bar chart breaking down revenue by individual product.
