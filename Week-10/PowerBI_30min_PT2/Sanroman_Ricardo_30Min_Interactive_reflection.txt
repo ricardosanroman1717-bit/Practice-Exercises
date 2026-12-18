@@ -1,0 +1,28 @@
+Predictions
+
+Task 1
+I predicted that January would have the most orders.
+
+Task 2
+I predicted that January would generate the most revenue because customers might make larger purchases at the beginning of the year.
+
+Task 3
+I predicted that all four regions contributed equally to the increase in revenue from February to March.
+
+Task 4
+I predicted that Water Bottle would not make the top three. I expected Laptop to come first, followed by Monitor or Desk Chair, because selling more units doesn't necessarily mean generating more revenue.
+
+Task 5
+I predicted that Laptop would remain the highest-revenue product regardless of the region selected.
+
+Reflection Questions
+
+1. February had the most orders but generated the least revenue. I learned that the price of the products being sold makes a big difference. A few expensive purchases can generate more revenue than several smaller purchases.
+
+2. Clicking the South bar filters or highlights other visuals on the same page. Using a synced slicer keeps the selected region across both pages, which is useful when comparing information between reports.
+
+3. A line chart makes it easier to see how revenue increases or decreases over time. A pie chart is better suited for showing how different categories contribute to a total.
+
+4. Desk Chair outperforming Laptop in the West shows that purchasing behavior varies by region. A regional manager could use this information to make better decisions about inventory and marketing.
+
+5. I think both headers clearly explain what each page displays and how to interact with the report. One improvement I would make is adding the total revenue to the overview header so readers can immediately see the overall performance.
