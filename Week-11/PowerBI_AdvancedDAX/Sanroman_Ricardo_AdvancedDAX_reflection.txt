@@ -1,0 +1,28 @@
+Exercise 11 - Advanced DAX
+
+Predictions
+
+1. I expected around 8 rows based on the number of orders.
+
+2. I expected the revenue to be higher than the actual amount.
+
+3. I thought it would show the revenue for the East region.
+
+4. I expected around 10 rows and 8 columns, including Revenue.
+
+5. I expected the percentage to increase since only East would be visible.
+
+6. I expected the report to show no data since my email was not listed.
+
+
+Reflection
+
+1. A regular filter can be changed by the user, while row-level security limits what the user is allowed to see.
+
+2. SUMX calculates each row individually before adding everything together. SUM would give the same result using the Revenue column, but the column takes up additional storage.
+
+3. I would use a calculated table when I need a specific group of data that I can reuse, such as furniture sales.
+
+4. Dynamic RLS makes it easier to manage multiple users without creating separate roles for everyone. The security table needs to stay updated.
+
+5. The manager sees 100% because they only have access to their region. A separate summary of company sales could help them see their actual contribution.
