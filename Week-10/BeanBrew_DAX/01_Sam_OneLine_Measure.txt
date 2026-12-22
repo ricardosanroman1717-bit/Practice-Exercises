@@ -1,0 +1,1 @@
+Avg Line Value = ROUND(DIVIDE(SUMX('Order Detail','Order Detail'[Price]*'Order Detail'[Quantity]),COUNTROWS('Order Detail')),2)

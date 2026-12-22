@@ -1,0 +1,3 @@
+// Copied from the Student Guide, 2.A.18 (page 56). Do NOT paste this into Power BI.
+// Format it, count the arguments of every function, and find what is wrong.
+= SUMX(FILTER(VALUES('Date'[Year]),IF('Date'[Year] >= 2000,[Sales Amount] * 100, [Sales Amount] * 90)))
