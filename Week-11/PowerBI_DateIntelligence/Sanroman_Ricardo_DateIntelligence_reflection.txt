@@ -1,0 +1,16 @@
+1. About 48 rows.
+2. 730 days and FY2026.
+3. Revenue by order date should be higher.
+4. About $1,300. Fiscal YTD should be higher.
+5. The 2025 rows should be blank.
+6. Active, because Ship Date has its own table.
+
+1. A custom calendar lets me set up a fiscal year that starts in July and flag weekends. I can use both fields to group sales in my report.
+
+2. Including every day keeps the calendar continuous even when there are no orders. Missing dates could leave gaps when I compare the same period across years.
+
+3. ALL('Date') clears the date filters so the calculation can look back beyond the current month. MAX('Date'[Date]) gives me the last date in the current selection, which sets the cutoff for the running total.
+
+4. I'd use separate date tables for orders, shipments and invoices so someone using the report can filter each date independently. In this lab, I could use Total Revenue with Ship Year and see $15,065 for 2025 compared with $15,815 by order year.
+
+5. I'd first need an order timestamp because the current data only tells me the day. I'd extract the hour from that timestamp in SalesData and link it to a time table with hours 0 through 23. A single row in the Date table represents a whole day, which can have orders at many different hours.
