@@ -1,0 +1,26 @@
+Predictions
+
+1. I think the table will have 5 rows and 9 columns.
+
+2. I think there will be 32 rows after unpivoting.
+
+3. Removing the totals early would prevent Fill Down from working correctly.
+
+4. I think I will see four files in the folder.
+
+5. I think the region can be identified using the file names.
+
+6. I think South and West missed their targets.
+
+
+Reflection
+
+1. Transpose switches rows and columns. Unpivot turns columns into rows, and Pivot turns rows into columns.
+
+2. The revenue target would be $38,400 because the totals would be counted twice.
+
+3. No changes should be needed as long as the new region follows the same format.
+
+4. A custom function saves time and keeps the data consistent. A different file layout could cause errors.
+
+5. Using the Regions table allows both Sales and Targets to be filtered correctly.
